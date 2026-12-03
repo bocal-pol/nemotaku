@@ -1,0 +1,4 @@
+{
+  "checks": [],
+  "reason": "Projet C++ (CMake, CEF) dont la chaîne de compilation est absente de ce poste. Aucun test automatisé n'est déclaré pour l'instant."
+}
