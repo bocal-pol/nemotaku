@@ -1,0 +1,38 @@
+name: Nemotaku - Validation (CMake et documentation)
+
+# Le depot ne contient pas encore de code C++ : ce workflow valide uniquement la
+# configuration CMake et les liens de la documentation. Ce ne sont pas des tests.
+# Quand src/core contiendra du code, y ajouter CTest et un framework de test.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: nemotaku-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cmake-configure:
+    name: CMake configure (no CEF, no Qt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure the project
+        run: cmake -S . -B build
+
+  documentation-links:
+    name: Documentation relative links (Node 26)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Check relative Markdown links
+        run: node scripts/check-doc-links.mjs
